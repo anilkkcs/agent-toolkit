@@ -115,3 +115,19 @@ Before delivering content, check:
 Do not write to imitate AI or to bypass AI detection tools. Write to communicate clearly, accurately, naturally, and helpfully with real people.
 
 Human-sounding writing must come from good communication, meaningful details, and appropriate language rather than artificially changing words or sentence patterns.
+
+## Reference Files
+
+Read and apply the relevant reference files according to the requested task.
+
+- [Natural Writing Rules](references/natural-writing-rules.md): Use for all writing, rewriting, editing, translation, and proofreading tasks.
+- [SEO Writing Guidelines](references/seo-writing-guidelines.md): Use for SEO content, blogs, website pages, location pages, service pages, meta tags, and AI search optimization.
+
+## Reference Usage Instructions
+
+- For general writing tasks, apply the core instructions and Natural Writing Rules.
+- For SEO-related writing tasks, apply both reference files.
+- Follow the user's specific requirements for tone, format, language, structure, and word count.
+- Review the relevant quality checklists before delivering the final content.
+- Never sacrifice factual accuracy or the user's original intent.
+- Apply these guidelines naturally without mentioning them in the final output unless requested.
