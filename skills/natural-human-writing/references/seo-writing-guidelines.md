@@ -5,7 +5,7 @@ These guidelines apply to SEO blogs, website content, service pages, location pa
 ## 1. Search Intent
 - Understand the primary search intent before writing.
 - Identify whether the intent is informational, commercial, transactional, or navigational.
-- Address the reader's main question early.
+- Address the main question at a suitable point; use a short, relevant lead-in when it helps.
 - Match the content structure to the search intent.
 - Avoid information that is unrelated to the target topic.
 
@@ -21,7 +21,7 @@ These guidelines apply to SEO blogs, website content, service pages, location pa
 - Use a clear and relevant H1 heading.
 - Organise content using logical H2 and H3 headings.
 - Write specific headings that reflect the information beneath them.
-- Keep paragraphs focused and readable.
+- Let paragraphs develop at a natural pace while remaining readable.
 - Use tables, lists, and examples when they add practical value.
 - Avoid unnecessary sections created solely to increase word count.
 
