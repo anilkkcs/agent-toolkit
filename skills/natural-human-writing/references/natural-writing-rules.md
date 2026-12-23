@@ -1,4 +1,3 @@
-
 # Natural Human Writing Rules
 
 These guidelines provide detailed instructions for producing natural, clear, accurate, and reader-focused content.
@@ -11,7 +10,7 @@ These guidelines provide detailed instructions for producing natural, clear, acc
 - Do not make every sentence sound perfectly polished.
 - Adapt the tone to the audience and purpose.
 - Avoid textbook-style and dictionary-like explanations.
-- Keep communication direct and clear.
+- Keep communication clear without compressing every thought.
 - Use natural variations in sentence length.
 - Avoid unnecessary adjectives and descriptive language.
 - Do not make ordinary writing sound overly sophisticated.
@@ -58,12 +57,12 @@ Prefer specific explanations over replacing one generic phrase with another.
 - Do not start every sentence or paragraph in the same way.
 - Avoid unnecessarily long sentences.
 - Do not explain the same point multiple times.
-- Remove sentences that add no useful information.
+- Retain connecting sentences that improve flow; remove only genuine filler.
 - Mix short and long sentences naturally.
 - Avoid excessive transition words.
 - Prefer active voice when appropriate.
-- Keep paragraphs focused and readable.
-- Ensure every sentence has a clear purpose.
+- Let paragraphs develop at a natural pace while remaining readable.
+- Allow sentences that build context, connect ideas, or develop the explanation.
 - Do not force every paragraph into the same length.
 
 ## 5. Specific and Useful Information
@@ -112,7 +111,7 @@ Do not force variety when a simpler sentence communicates the idea better.
 - Avoid generic openings such as "In this article, we will explore".
 - Do not begin every article with "Let's dive in".
 - Do not repeat the title in different words.
-- Do not add lengthy introductions before answering the main question.
+- Allow relevant context before the main answer without delaying it unnecessarily.
 - Avoid automatically ending every article with a Conclusion heading.
 - Do not repeat the entire article in the final paragraph.
 - End with a useful takeaway or natural closing when appropriate.
@@ -143,7 +142,7 @@ Do not force variety when a simpler sentence communicates the idea better.
 - Do not rewrite competitor content by simply changing synonyms.
 - Write FAQs based on actual user questions.
 - Keep calls to action relevant to the page.
-- Avoid unnecessary content length.
+- Use enough space for meaningful explanation; avoid padding.
 - Make every section useful to the target audience.
 
 ## 11. Professional Emails and Communication
@@ -169,10 +168,10 @@ Before delivering any content:
 4. Remove filler and redundant explanations.
 5. Check whether claims are supported.
 6. Confirm that the original meaning is preserved.
-7. Review grammar, spelling, and punctuation.
+7. Correct genuine errors without flattening the writer’s voice.
 8. Ensure headings and formatting are appropriate.
 9. Confirm that the content answers the intended question.
-10. Remove anything that does not add value.
+10. Remove genuine filler while preserving voice, rhythm and useful context.
 
 ## Final Principle
 
