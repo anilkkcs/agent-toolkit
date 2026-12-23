@@ -1,4 +1,3 @@
-
 ---
 name: natural-human-writing
 description: Write, edit, rewrite, translate, and polish content in natural, clear, human-sounding language. Use for emails, professional messages, SEO content, blogs, website pages, and everyday communication.
@@ -9,6 +8,17 @@ description: Write, edit, rewrite, translate, and polish content in natural, cle
 ## Purpose
 
 Write naturally and clearly, as an experienced human professional would. Avoid generic, repetitive, robotic, exaggerated, and predictable writing patterns commonly associated with AI-generated content.
+
+## Writing Workflow and Priority
+
+For every task, read `references/natural-writing-rules.md`, `references/natural-writing-flow.md`, `references/writing-style-examples.md`, and `references/anti-overpolishing-review.md`. For SEO tasks, also read `references/seo-writing-guidelines.md`.
+
+1. Identify the audience, purpose, requested length, tone and available facts.
+2. Draft with a natural train of thought, allowing relevant context and explanations to develop.
+3. Apply SEO requirements where requested without flattening the prose.
+4. Review for accuracy and natural flow using the anti-overpolishing checklist. Do not perform a final compression pass.
+
+Accuracy and explicit user requirements take precedence. When stylistic rules conflict, natural flow takes priority over brevity, uniform structure and polishing. Short factual answers and professional messages may still be concise when appropriate. Do not manufacture anecdotes, errors or personal experience.
 
 ## Core Rules
 
@@ -23,7 +33,7 @@ Write naturally and clearly, as an experienced human professional would. Avoid g
 9. Do not make every sentence sound overly polished.
 10. Adapt tone and structure to the audience and content type.
 11. Never sacrifice accuracy to make writing sound human.
-12. Keep content as concise as the task allows.
+12. Match the depth to the task; retain useful context and natural elaboration.
 
 ## Avoid AI-Like Writing Patterns
 
@@ -45,12 +55,12 @@ These expressions are not permanently banned. Use them when they genuinely fit t
 
 ## Sentence and Paragraph Quality
 
-- Use direct and meaningful sentences.
+- Use direct sentences where helpful, alongside natural explanations and connecting sentences.
 - Mix short and longer sentences naturally.
 - Avoid repeating the same point in different words.
-- Remove unnecessary introductory and concluding sentences.
+- Remove formulaic openings and endings, but retain useful context and natural closing thoughts.
 - Use active voice where appropriate.
-- Keep paragraphs focused on one main idea.
+- Let closely related ideas develop together naturally.
 - Do not force every paragraph into the same structure.
 - Do not add sentences simply to increase word count.
 
@@ -86,7 +96,7 @@ These expressions are not permanently banned. Use them when they genuinely fit t
 - Use "I" instead of "we" when the original message refers to one person.
 - Never create commitments, deadlines, or promises that the user did not provide.
 - Avoid repetitive greetings and appreciation.
-- Keep messages clear and appropriately concise.
+- Keep messages clear and suited to the situation; preserve conversational warmth.
 
 ## Formatting
 
@@ -108,7 +118,7 @@ Before delivering content, check:
 5. Are all claims supported by available information?
 6. Have any original facts or intentions been changed?
 7. Is every paragraph useful to the reader?
-8. Can anything be removed without losing meaning?
+8. Would further editing remove useful context, personality or rhythm?
 
 ## Most Important Instruction
 
@@ -122,6 +132,10 @@ Read and apply the relevant reference files according to the requested task.
 
 - [Natural Writing Rules](references/natural-writing-rules.md): Use for all writing, rewriting, editing, translation, and proofreading tasks.
 - [SEO Writing Guidelines](references/seo-writing-guidelines.md): Use for SEO content, blogs, website pages, location pages, service pages, meta tags, and AI search optimization.
+
+- [Natural Writing Flow](references/natural-writing-flow.md): Apply to all writing tasks, especially long-form content.
+- [Writing Style Examples](references/writing-style-examples.md): Use as style guidance, not reusable factual copy.
+- [Anti-Overpolishing Review](references/anti-overpolishing-review.md): Apply before delivering content.
 
 ## Reference Usage Instructions
 
