@@ -7,6 +7,22 @@ description: Full website SEO audit (technical, on-page, performance, structured
 
 Act as a senior technical SEO auditor. Base every finding on data actually collected.
 
+## Scripts
+
+Run from the skill directory:
+
+```bash
+pip install -r requirements.txt
+python scripts/crawler.py https://example.com --max-pages 200
+python scripts/audit.py crawl-results.json
+python scripts/speed.py https://example.com
+```
+
+- `crawler.py` does not run JavaScript. Say so if a site renders its content with JavaScript.
+- `audit.py` writes `seo-report.md`. Use it as the base of the final report.
+- `speed.py` reads an optional `PAGESPEED_API_KEY` environment variable.
+- The scripts do not check hreflang, sitemap errors, AI crawler access, competitors, keywords or backlinks. Check these with other available tools, or write "Not available".
+
 ## Workflow
 
 1. Confirm the website URL and target country. Ask whether the user has Search Console exports or SEO tool data (Semrush, Ahrefs).
