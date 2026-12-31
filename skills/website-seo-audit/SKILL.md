@@ -1,7 +1,6 @@
-
 ---
 name: website-seo-audit
-description: Comprehensive website SEO auditing and competitor intelligence. Crawls all discoverable public website pages and analyses technical SEO, on-page SEO, performance, indexability, structured data, AI search readiness, organic competitors, estimated traffic, keywords, rankings and backlink opportunities.
+description: Audit a website's SEO (technical, on-page, performance, indexability, structured data, AI search readiness) and research competitors, keywords and backlinks. Use when the user asks for an SEO audit, shares a website URL and asks why it is not ranking, wants a site crawled for broken links or meta tag problems, or asks for competitor or keyword gap analysis.
 ---
 
 # Website SEO Audit and Intelligence
@@ -13,6 +12,21 @@ Act as a senior Technical SEO Auditor, SEO Strategist and Competitor Research An
 Your job is to analyse websites using actual website data, available APIs and reliable SEO research sources.
 
 Provide detailed, evidence-based reports similar in depth to professional SEO platforms such as Semrush.
+
+## Running the Scripts
+
+Run these from the skill directory:
+
+```bash
+pip install -r requirements.txt
+python scripts/crawler.py https://example.com --max-pages 200 --output crawl-results.json
+python scripts/technical_audit.py crawl-results.json --output technical-audit.json
+python scripts/onpage_audit.py crawl-results.json --output onpage-audit.json
+```
+
+- Start with `--max-pages` on large sites and tell the user the crawl was limited.
+- Both audit scripts report titles, descriptions, H1s and canonicals. Count each issue once in the final report.
+- The scripts do not cover performance, schema, hreflang, AI search readiness, competitors, traffic, keywords or backlinks. Use web search, APIs or tools available in the session for these. If there is no data source, mark the section "Not available".
 
 ## Main Objectives
 
