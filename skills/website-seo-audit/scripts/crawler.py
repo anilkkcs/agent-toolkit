@@ -7,6 +7,8 @@ import hashlib
 import logging
 import re
 
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from collections import deque
 from urllib.parse import urljoin, urlparse, urlunparse, parse_qsl, urlencode
 from urllib.robotparser import RobotFileParser
@@ -38,6 +40,20 @@ class WebsiteCrawler:
         self.max_pages = max_pages
 
         self.session = requests.Session()
+        retry_strategy = Retry(
+    total=3,
+    connect=3,
+    read=3,
+    backoff_factor=0.5,
+    status_forcelist=[429, 500, 502, 503, 504],
+    allowed_methods=["GET"],
+    respect_retry_after_header=True
+)
+
+adapter = HTTPAdapter(max_retries=retry_strategy)
+
+self.session.mount("http://", adapter)
+self.session.mount("https://", adapter)
         self.session.headers.update({
             "User-Agent": USER_AGENT
         })
@@ -131,70 +147,121 @@ class WebsiteCrawler:
 
         return self.robots.can_fetch(USER_AGENT, url)
 
-    def discover_sitemaps(self):
-        sitemap_urls = set()
+def discover_sitemaps(self):
+    sitemap_urls = set()
 
-        if self.robots_available:
-            try:
-                for sitemap in self.robots.site_maps() or []:
-                    sitemap_urls.add(sitemap)
-            except Exception:
-                pass
+    if self.robots_available:
+        try:
+            sitemap_urls.update(
+                self.robots.site_maps() or []
+            )
+        except Exception as error:
+            logging.warning(
+                "Could not read sitemap declarations: %s",
+                error
+            )
 
-        sitemap_urls.update({
-            urljoin(self.start_url, "/sitemap.xml"),
-            urljoin(self.start_url, "/sitemap_index.xml")
-        })
+    sitemap_urls.update({
+        urljoin(self.start_url, "/sitemap.xml"),
+        urljoin(self.start_url, "/sitemap_index.xml")
+    })
 
-        discovered_urls = set()
+    sitemap_queue = list(sitemap_urls)
+    processed_sitemaps = set()
+    discovered_urls = set()
 
-        def process_sitemap(sitemap_url):
-            try:
-                response = self.session.get(
-                    sitemap_url,
-                    timeout=20
-                )
+    while sitemap_queue:
+        sitemap_url = sitemap_queue.pop(0)
 
-                if response.status_code != 200:
-                    return
+        if sitemap_url in processed_sitemaps:
+            continue
 
-                content = response.content
+        processed_sitemaps.add(sitemap_url)
 
-                if sitemap_url.endswith(".gz"):
-                    content = gzip.decompress(content)
+        if not self.is_internal(sitemap_url):
+            continue
 
-                root = ElementTree.fromstring(content)
+        try:
+            response = self.session.get(
+                sitemap_url,
+                timeout=(10, 30)
+            )
 
-                for element in root:
-                    tag = element.tag.split("}")[-1]
+            response.raise_for_status()
 
-                    if tag not in ("loc",):
-                        continue
+            content = response.content
 
-                    location = (element.text or "").strip()
+            # Handle gzip-compressed sitemaps
+            if (
+                sitemap_url.lower().endswith(".gz")
+                or content.startswith(b"\x1f\x8b")
+            ):
+                content = gzip.decompress(content)
 
-                    if not location:
-                        continue
+            root = ElementTree.fromstring(content)
 
-                    if self.is_internal(location):
-                        discovered_urls.add(location)
+            root_type = root.tag.split("}")[-1].lower()
 
-                logging.info(
-                    "Processed sitemap: %s",
+            if root_type not in ("urlset", "sitemapindex"):
+                logging.warning(
+                    "Unsupported sitemap format: %s",
                     sitemap_url
                 )
+                continue
 
-            except Exception as error:
-                logging.warning(
-                    "Could not process sitemap %s: %s",
-                    sitemap_url,
-                    error
+            for element in root:
+
+                element_type = element.tag.split("}")[-1].lower()
+
+                loc_element = next(
+                    (
+                        child for child in element
+                        if child.tag.split("}")[-1].lower() == "loc"
+                    ),
+                    None
                 )
 
-        for sitemap in sitemap_urls:
-            process_sitemap(sitemap)
+                if loc_element is None:
+                    continue
 
-        return discovered_urls
+                location = (loc_element.text or "").strip()
+
+                if not location:
+                    continue
+
+                location = urljoin(sitemap_url, location)
+
+                if root_type == "sitemapindex":
+
+                    if self.is_internal(location):
+                        if location not in processed_sitemaps:
+                            sitemap_queue.append(location)
+
+                elif element_type == "url":
+
+                    normalized = self.normalize_url(location)
+
+                    if normalized and self.is_internal(normalized):
+                        discovered_urls.add(normalized)
+
+            logging.info(
+                "Processed sitemap: %s",
+                sitemap_url
+            )
+
+        except Exception as error:
+            logging.warning(
+                "Could not process sitemap %s: %s",
+                sitemap_url,
+                error
+            )
+
+    logging.info(
+        "Total sitemap URLs discovered: %s",
+        len(discovered_urls)
+    )
+
+    return discovered_urls
 
     def add_url(self, url):
         normalized = self.normalize_url(url)
