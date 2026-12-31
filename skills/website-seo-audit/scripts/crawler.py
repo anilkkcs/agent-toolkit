@@ -44,7 +44,9 @@ def sitemap_urls(session, start, robots):
             root = ElementTree.fromstring(session.get(url, timeout=20).content)
         except (requests.RequestException, ElementTree.ParseError):
             continue
-        locations = [el.text.strip() for el in root.iter() if el.tag.endswith("}loc") and el.text]
+        # only page <loc> tags, not <image:loc> or <video:loc>
+        loc_tag = root.tag[:root.tag.find("}") + 1] + "loc"
+        locations = [el.text.strip() for el in root.iter(loc_tag) if el.text]
         (queue if root.tag.endswith("sitemapindex") else found).extend(locations)
     return found
 
